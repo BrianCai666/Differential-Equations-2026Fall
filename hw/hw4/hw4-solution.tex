@@ -1,0 +1,790 @@
+\documentclass[11pt,a4paper]{article}
+
+\setlength{\hoffset}{1in}
+\setlength{\oddsidemargin}{-1in}
+\setlength{\voffset}{0.9in}
+\setlength{\topmargin}{-1.6in}
+\setlength{\textwidth}{15.92cm}
+\setlength{\textheight}{25cm}
+\linespread{1.4}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{makeidx}
+
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{mathrsfs}
+\usepackage{amstext}
+\usepackage{amsopn}
+\usepackage{graphicx}
+\usepackage{subfig}
+\usepackage{color}
+\usepackage{rotating}
+\usepackage{multirow}
+\usepackage{framed}
+\usepackage{float}
+
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{mathrsfs}
+\usepackage{amstext}
+\usepackage{amsopn}
+\usepackage{graphicx}
+\usepackage{subfig}
+\usepackage{color}
+\usepackage{rotating}
+\usepackage{multirow}
+\usepackage{multirow}
+
+
+\begin{document}
+\begin{center}
+SHENZHEN UNIVERSITY \\
+INSTITUTE FOR ADVANCED STUDY \\
+ Differential Equations, Autumn 2026 \\
+Assignment 4, due  on Thursday, November 26, 2026
+\end{center}
+
+
+\noindent {\bf Problem 1.} Let $p(x)$ and $q(x)$ be two continuous functions on an interval $(a,b)$ and suppose
+that $(y_1,y_2)$ and $(z_1,z_2)$ are two pairs of linearly independent solutions to the ODE
+\begin{equation*}
+y'' + p(x)y' + q(x)y = 0,\quad x\in(a, b).
+\end{equation*}
+\noindent Show that there exists a constant $c\neq 0$ such that $W[y_1,y_2](x) = cW[z_1,z_2](x)$ for all $x\in(a, b)$.
+\par\noindent\textbf{Solution.}
+
+Substitute $y=C_1y_1+C_2y_2$,
+\[
+C_1(y_1''+py_1'+qy_1)+C_2(y_2''+py_2'+qy_2)=0.
+\]
+
+Suppose
+\[
+z_1=\frac{1}{\sqrt{c}}y_1,\qquad
+z_2=\frac{1}{\sqrt{c}}y_2,\qquad c\neq 0.
+\]
+$z_1,z_2$ are linearly independent.
+\[
+C_1'(z_1''+pz_1'+qz_1)+C_2'(z_2''+pz_2'+qz_2)=0.
+\]
+
+\[
+W[y_1,y_2]
+=
+\begin{vmatrix}
+y_1 & y_2\\
+y_1' & y_2'
+\end{vmatrix}
+=y_1y_2'-y_2y_1'.
+\]
+
+\begin{align*}
+cW[z_1,z_2]
+&=c\begin{vmatrix}
+z_1 & z_2\\
+z_1' & z_2'
+\end{vmatrix}\\
+&=c\cdot\frac{1}{c}
+\begin{vmatrix}
+y_1 & y_2\\
+y_1' & y_2'
+\end{vmatrix}\\
+&=y_1y_2'-y_2y_1'\\
+&=W[y_1,y_2].
+\end{align*}
+\\
+\noindent {\bf Problem 2.} Can the two functions $y_1(x) = x$ and $y_2(x) = \sin x$ both satisfy an ODE of the
+form $y'' +p(x)y' +q(x)y = 0$ on the interval $(-\pi,\pi)$ for two continuous functions $p(x)$ and $q(x)$
+on $(-\pi,\pi)$? Justify your answer.
+\par\noindent\textbf{Solution.}
+
+\begin{align*}
+W[y_1,y_2]
+&=\begin{vmatrix}
+x & \sin x\\
+1 & \cos x
+\end{vmatrix}\\
+&=x\cos x-\sin x.
+\end{align*}
+
+When $x=0$, $W[y_1,y_2]=0$.
+
+The assumption can not be satisfied.
+\\
+\noindent {\bf Problem 3.} Find the solutions to the following ODEs.
+
+a) $y'' + 6y' + 9y = 0$;\quad b) $6y'' + y' - 2y = 0$.
+
+\par\noindent\textbf{Solution.}
+
+\medskip
+\noindent a)
+\[
+y''+6y'+9y=0.
+\]
+Suppose $y=e^{rt}$.
+\begin{align*}
+r^2+6r+9&=0,\\
+(r+3)^2&=0,\\
+r_1=r_2&=-3.
+\end{align*}
+\[
+y_1=e^{-3t},\qquad y_2=te^{-3t}.
+\]
+\[
+y=C_1e^{-3t}+C_2te^{-3t},
+\qquad C_1,C_2\in\mathbb{R}.
+\]
+
+\medskip
+\noindent b)
+\[
+6y''+y'-2y=0.
+\]
+Suppose $y=e^{rt}$.
+\begin{align*}
+6r^2+r-2&=0,\\
+(3r-1)(2r+1)&=0.
+\end{align*}
+\[
+r_1=\frac{1}{3},\qquad r_2=-\frac{1}{2}.
+\]
+\[
+y_1=e^{\frac{1}{3}t},\qquad y_2=e^{-\frac{1}{2}t}.
+\]
+\[
+y=C_1e^{\frac{1}{3}t}+C_2e^{-\frac{1}{2}t},
+\qquad C_1,C_2\in\mathbb{R}.
+\]
+\noindent {\bf Problem 4.} Solve the following initial value problems.
+
+a) $y'' + 2y' - 8y = 0$;\quad $y(0) = 3$, \quad $y'(0) = -12$;
+
+b) $y'' - 4y' - 5y = 0$;\quad $y(-1) = 3$,\quad $y'(-1) = 9$.
+
+\par\noindent\textbf{Solution.}
+
+\medskip
+\noindent a)
+\[
+y''+2y'-8y=0.
+\]
+Suppose $y=e^{rt}$.
+\begin{align*}
+r^2+2r-8&=0,\\
+(r+4)(r-2)&=0.
+\end{align*}
+\[
+r_1=-4,\qquad r_2=2.
+\]
+\[
+y_1=e^{-4t},\qquad y_2=e^{2t}.
+\]
+\[
+y=C_1e^{-4t}+C_2e^{2t}.
+\]
+\[
+y'=-4C_1e^{-4t}+2C_2e^{2t}.
+\]
+
+Substitute $y(0)=3$, $y'(0)=-12$.
+\[
+\begin{pmatrix}
+1 & 1\\
+-4 & 2
+\end{pmatrix}
+\begin{pmatrix}
+C_1\\ C_2
+\end{pmatrix}
+=
+\begin{pmatrix}
+3\\ -12
+\end{pmatrix}.
+\]
+\[
+\begin{pmatrix}
+C_1\\ C_2
+\end{pmatrix}
+=
+\begin{pmatrix}
+3\\ 0
+\end{pmatrix}.
+\]
+\[
+y=3e^{-4t}.
+\]
+
+\medskip
+\noindent b)
+\[
+y''-4y'-5y=0.
+\]
+Suppose $y=e^{rt}$.
+\begin{align*}
+r^2-4r-5&=0,\\
+(r-5)(r+1)&=0.
+\end{align*}
+\[
+r_1=5,\qquad r_2=-1.
+\]
+\[
+y_1=e^{5t},\qquad y_2=e^{-t}.
+\]
+\[
+y=C_1e^{5t}+C_2e^{-t}.
+\]
+\[
+y'=5C_1e^{5t}-C_2e^{-t}.
+\]
+
+Substitute $y(-1)=3$, $y'(-1)=9$.
+\[
+\begin{pmatrix}
+e^{-5} & e\\
+5e^{-5} & -e
+\end{pmatrix}
+\begin{pmatrix}
+C_1\\ C_2
+\end{pmatrix}
+=
+\begin{pmatrix}
+3\\ 9
+\end{pmatrix}.
+\]
+\[
+\begin{pmatrix}
+C_1\\ C_2
+\end{pmatrix}
+=
+\begin{pmatrix}
+2e^5\\ 1/e
+\end{pmatrix}.
+\]
+\[
+y=2e^5\cdot e^{5t}+e^{-1}\cdot e^{-t}.
+\]
+\[
+y=2e^{5t+5}+e^{-t-1}.
+\]
+\noindent {\bf Problem 5.} (Problems 10 and 11 of Exercises 4.7) Find a general solution to the given Cauchy-
+Euler equations for $t > 0$
+
+1) $t^2 \dfrac{d^2 y}{dt^2} + 2t \dfrac{dy}{dt} - 6y = 0$;
+
+2) $t^2 \dfrac{d^2 z}{dt^2} + 2t \dfrac{dz}{dt} + 4z = 0$;
+
+3) $t^2 \dfrac{d^2 z}{dt^2} + 5t \dfrac{dz}{dt} + 4z = 0$.
+
+\par\noindent\textbf{Solution.}
+
+\medskip
+\noindent a)
+\[
+t^2y''+2ty'-6y=0.
+\]
+Suppose $y=t^r$.
+\begin{align*}
+r(r-1)t^r+2rt^r-6t^r&=0,\\
+r^2+r-6&=0,\\
+(r+3)(r-2)&=0.
+\end{align*}
+\[
+r_1=-3,\qquad r_2=2.
+\]
+\[
+y=C_1e^{-3t}+C_2e^{2t},
+\qquad C_1,C_2\in\mathbb{R}.
+\]
+
+\medskip
+\noindent 2)
+\[
+t^2z''+2tz'+4z=0.
+\]
+Suppose $z=t^r$.
+\begin{align*}
+r(r-1)+2r+4&=0,\\
+r^2+r+4&=0,\\
+r^2+r+\frac{1}{4}&=-\frac{15}{4},\\
+\left(r+\frac{1}{2}\right)^2&=\frac{\sqrt{15}}{2}i^2.
+\end{align*}
+\[
+r_1=-\frac{1}{2}+\frac{\sqrt{15}}{2}i,
+\qquad
+r_2=-\frac{1}{2}-\frac{\sqrt{15}}{2}i.
+\]
+\[
+z=t^{-\frac{1}{2}}
+\left[
+C_1\cos\left(\frac{\sqrt{15}}{2}t\right)
++C_2\sin\left(\frac{\sqrt{15}}{2}t\right)
+\right].
+\]
+
+\medskip
+\noindent 3)
+\[
+t^2z''+5tz'+4z=0.
+\]
+Suppose $z=t^r$.
+\begin{align*}
+r(r-1)+5r+4&=0,\\
+r^2+4r+4&=0,\\
+(r+2)^2&=0.
+\end{align*}
+\[
+r_1=r_2=-2.
+\]
+\[
+y=x^{-2}(C_1+C_2\ln x).
+\]
+\noindent {\bf Problem 6.} (Problems 17 and 26 of Exercises 4.4) Find a particular solution to the given
+differential equation
+
+
+
+1) $y'' + 4y = 8 \sin 2t$;
+
+2) $y'' + 2y' + 2 y = 4 t e^{-t} \cos t$.
+
+\par\noindent\textbf{Solution.}
+
+\medskip
+\noindent 1)
+\[
+y''+4y=8\sin 2t.
+\]
+
+Consider the homogenous solutions
+\[
+y''+4y=0.
+\]
+Suppose $y=e^{rt}$.
+\[
+r^2+4=0,\qquad r=\pm 2i.
+\]
+\[
+y_1=\cos 2t,\qquad y_2=\sin 2t.
+\]
+
+Now suppose the nonhomogenous solution is
+\[
+y=v_1(t)y_1+v_2(t)y_2.
+\]
+Let
+\[
+v_1'y_1+v_2'y_2=0.
+\]
+\begin{align*}
+y'
+&=v_1'y_1+y_1'v_1+v_2'y_2+y_2'v_2\\
+&=y_1'v_1+y_2'v_2.
+\end{align*}
+\[
+y''=y_1''v_1+y_1'v_1'+y_2''v_2+y_2'v_2'.
+\]
+\begin{align*}
+y''+4y
+&=y_1''v_1+y_1'v_1'+y_2''v_2+y_2'v_2'
+  +4(v_1y_1+v_2y_2)\\
+&=v_1(y_1''+4y_1)+v_2(y_2''+4y_2)
+  +y_1'v_1'+y_2'v_2'\\
+&=v_1'y_1'+v_2'y_2'=8\sin 2t.
+\end{align*}
+
+\[
+\begin{pmatrix}
+y_1 & y_2\\
+y_1' & y_2'
+\end{pmatrix}
+\begin{pmatrix}
+v_1'\\ v_2'
+\end{pmatrix}
+=
+\begin{pmatrix}
+0\\ 8\sin 2t
+\end{pmatrix}.
+\]
+
+\begin{align*}
+v_1'
+&=\frac{
+\begin{vmatrix}
+0 & y_2\\
+8\sin 2t & y_2'
+\end{vmatrix}
+}{W[y_1,y_2]}\\
+&=\frac{-8\sin 2t\cos 2t}{2}\\
+&=-2\sin 4t.
+\end{align*}
+\[
+v_1=\int v_1'\,dt
+=-\frac{1}{2}\int\sin 4t\,d(4t)
+=\frac{1}{2}\cos 4t.
+\]
+
+\begin{align*}
+v_2'
+&=\frac{
+\begin{vmatrix}
+y_1 & 0\\
+y_1' & 8\sin 2t
+\end{vmatrix}
+}{W[y_1,y_2]}\\
+&=\frac{8\sin 2t\cos 2t}{2}\\
+&=2\sin 4t.
+\end{align*}
+\[
+v_2=\int v_2'\,dt
+=\frac{1}{2}\int\sin 4t\,d(4t)
+=-\frac{1}{2}\cos 4t.
+\]
+\[
+y=\frac{1}{2}\cos 4t(\cos 2t-\sin 2t).
+\]
+
+\medskip
+\noindent 2)
+\[
+y''+2y'+2y=4te^{-t}\cos t.
+\]
+\[
+y''+2y'+2y=0.
+\]
+Suppose $y=e^{rt}$.
+\begin{align*}
+r^2+2r+2&=0,\\
+(r+1)^2&=i^2.
+\end{align*}
+\[
+r_1=-1+i,\qquad r_2=-1-i.
+\]
+
+Suppose
+\[
+y=te^{-t}\bigl[(At+B)\cos t+(Ct+D)\sin t\bigr].
+\]
+\begin{align*}
+y'
+&=e^{-t}\bigl[(C-A)t^2+(2A-B+D)t+B\bigr]\cos t\\
+&\quad+e^{-t}\bigl[-(A+C)t^2+(2C-B-D)t+D\bigr]\sin t.
+\end{align*}
+\begin{align*}
+y''
+&=e^{-t}\bigl[-2Ct^2+(4C-4A-2D)t+(2A-2B+2D)\bigr]\cos t\\
+&\quad+e^{-t}\bigl[2At^2+(2B-4A-4C)t+(2C-2B-2D)\bigr]\sin t.
+\end{align*}
+\[
+\Rightarrow\quad A=0,\qquad B=1,\qquad C=1,\qquad D=0.
+\]
+\[
+y_p=e^{-t}(t\cos t+t^2\sin t).
+\]
+
+\noindent {\bf Problem 7.} (Problem 6 of Exercises 4.5) Given that $y_p(x) = e^x + x^2$ is a solution to the
+non-homogeneous equation $y'' + 5y' + 6y = 6x^2 + 10x + 2 + 12e^x$, find the general solution to
+this equation.
+
+\par\noindent\textbf{Solution.}
+
+\[
+y''+5y'+6y=0.
+\]
+Suppose $y=e^{rx}$.
+\begin{align*}
+r^2+5r+6&=0,\\
+(r+3)(r+2)&=0.
+\end{align*}
+\[
+r_1=-3,\qquad r_2=-2.
+\]
+\[
+y_1=e^{-3x},\qquad y_2=e^{-2x}.
+\]
+\[
+y_h=C_1y_1+C_2y_2=C_1e^{-3x}+C_2e^{-2x}.
+\]
+\[
+y_g=y_h+y_p
+=C_1e^{-3x}+C_2e^{-2x}+e^x+x^2,
+\qquad C_1,C_2\in\mathbb{R}.
+\]
+\noindent {\bf Problem 8.} (Problem 27 of Exercises 4.5) Find the solution to the initial value problem:
+
+$y''(x) - y'(x) - 2y(x) = \cos x - \sin 2x$, $y(0) = -7/20$,  $y'(0) = 1/5$.
+\par\noindent\textbf{Solution.}
+
+\[
+y=A\cos 2x+B\sin 2x+C\cos x+D\sin x.
+\]
+\[
+y'=-2A\sin 2x+2B\cos 2x-C\sin x+D\cos x.
+\]
+\[
+y''=-4A\cos 2x-4B\sin 2x-C\cos x-D\sin x.
+\]
+\begin{align*}
+y''-y'-2y
+&=(-4A-2B)\cos 2x+(-4B+2A)\sin 2x\\
+&\quad+(-C-D)\cos x+(-D+C)\sin x\\
+&\quad-2A\cos 2x-2B\sin 2x-2C\cos x-2D\sin x\\
+&=(-6A-2B)\cos 2x+(-6B+2A)\sin 2x\\
+&\quad+(-3C-D)\cos x+(-3D+C)\sin x.
+\end{align*}
+
+\[
+\begin{cases}
+-6A-2B=0,\\
+-6B+2A=-1,\\
+-3C-D=1,\\
+-3D+C=0
+\end{cases}
+\quad\Rightarrow\quad
+\begin{cases}
+A=-\dfrac{1}{20},\\[4pt]
+B=\dfrac{3}{20},\\[4pt]
+C=-\dfrac{3}{10},\\[4pt]
+D=-\dfrac{1}{10}.
+\end{cases}
+\]
+
+\[
+y(x)=-\frac{1}{20}\cos 2x+\frac{3}{20}\sin 2x
+-\frac{3}{10}\cos x-\frac{1}{10}\sin x.
+\]
+
+It satisfies the initial conditions
+$y(0)=-\frac{7}{20}$, $y'(0)=\frac{1}{5}$.
+
+\noindent {\bf Problem 9.} (Problem 7 of Exercises 4.6) Find a general solution to the differential equation
+$y'' + 4y' + 4y = e^{-2t} \ln t$ using the method of variation of parameters.
+\par\noindent\textbf{Solution.}
+
+\[
+y''+4y'+4=0.
+\]
+Suppose $y=e^{rt}$.
+\begin{align*}
+r^2+4r+4&=0,\\
+(r+2)^2&=0.
+\end{align*}
+\[
+r_1=r_2=-2.
+\]
+\[
+y_h=e^{-2t}(C_1+C_2t).
+\]
+\[
+y_1=e^{-2t},\qquad y_2=te^{-2t}.
+\]
+
+Suppose
+\[
+y=v_1(t)y_1+v_2(t)y_2.
+\]
+\[
+\begin{pmatrix}
+e^{-2t} & te^{-2t}\\
+-2e^{-2t} & (1-2t)e^{-2t}
+\end{pmatrix}
+\begin{pmatrix}
+v_1'\\ v_2'
+\end{pmatrix}
+=
+\begin{pmatrix}
+0\\ e^{-2t}\ln t
+\end{pmatrix}.
+\]
+
+\begin{align*}
+v_1
+&=\int
+\frac{
+\begin{vmatrix}
+0 & te^{-2t}\\
+e^{-2t}\ln t & (1-2t)e^{-2t}
+\end{vmatrix}
+}{W[y_1,y_2]}\,dt\\
+&=\int -t\ln t\,dt\\
+&=\frac{1}{2}t^2\ln t-\frac{1}{4}t^2.
+\end{align*}
+
+\begin{align*}
+v_2
+&=\int
+\frac{
+\begin{vmatrix}
+e^{-2t} & 0\\
+-2e^{-2t} & e^{-2t}\ln t
+\end{vmatrix}
+}{W[y_1,y_2]}\,dt\\
+&=\int\ln t\,dt\\
+&=t\ln t-t.
+\end{align*}
+
+\begin{align*}
+y
+&=\left(\frac{1}{2}t^2\ln t-\frac{1}{4}t^2\right)e^{-2t}
+ +(t\ln t-t)te^{-2t}\\
+&=\left(\frac{3}{2}t^2\ln t-\frac{5}{4}t^2\right)e^{-2t}.
+\end{align*}
+\noindent {\bf Problem 10.} (Problems 11 and 18 of Exercises 4.6) Find a general solution to the following
+differential equations:
+
+1) $y'' + y = \tan t + e^{3t} - 1$;
+
+2) $y'' - 6y' + 9y = t^{-3}e^{3t}$.
+
+\par\noindent\textbf{Solution.}
+
+\medskip
+\noindent 1)
+\[
+y''+y=0.
+\]
+Suppose $y=e^{rt}$.
+\[
+r^2+1=0,\qquad r=\pm i.
+\]
+\[
+y_1=\cos t,\qquad y_2=\sin t.
+\]
+
+Suppose
+\[
+y_g=v_1(t)y_1+v_2(t)y_2.
+\]
+\[
+\begin{pmatrix}
+\cos t & \sin t\\
+-\sin t & \cos t
+\end{pmatrix}
+\begin{pmatrix}
+v_1'\\ v_2'
+\end{pmatrix}
+=
+\begin{pmatrix}
+0\\ \tan t+e^{3t}-1
+\end{pmatrix}.
+\]
+
+\begin{align*}
+v_1
+&=\int
+\frac{
+\begin{vmatrix}
+0 & \sin t\\
+\tan t+e^{3t}-1 & \cos t
+\end{vmatrix}
+}{W[y_1,y_2]}\,dt\\
+&=\int\left(-\frac{\sin^2 t}{\cos t}
+  +e^{3t}\sin t-\sin t\right)\,dt\\
+&=\sin t-\ln|\sec t+\tan t|
+  +\frac{10}{3}e^{3t}\sin t
+  -\frac{10}{9}e^{3t}\cos t+\cos t.
+\end{align*}
+
+\begin{align*}
+v_2
+&=\int
+\frac{
+\begin{vmatrix}
+\cos t & 0\\
+-\sin t & \tan t+e^{3t}-1
+\end{vmatrix}
+}{W[y_1,y_2]}\,dt\\
+&=\int(\sin t+e^{3t}\cos t-\cos t)\,dt\\
+&=-\cos t+\frac{8}{27}e^{3t}\cos t
+  +\frac{10}{9}e^{3t}\sin t-\sin t.
+\end{align*}
+
+\begin{align*}
+y_g
+&=\left(
+\sin t-\ln|\sec t+\tan t|
++\frac{10}{3}e^{3t}\sin t
+-\frac{10}{9}e^{3t}\cos t+\cos t
+\right)\cos t\\
+&\quad+\left(
+-\cos t+\frac{8}{27}e^{3t}\cos t
++\frac{10}{9}e^{3t}\sin t-\sin t
+\right)\sin t.
+\end{align*}
+
+\medskip
+\noindent 2)
+\[
+y''-6y'+9y=0.
+\]
+Suppose $y=e^{rt}$.
+\begin{align*}
+r^2-6r+9&=0,\\
+(r-3)^2&=0.
+\end{align*}
+\[
+r_1=r_2=3.
+\]
+\[
+y_1=e^{3t},\qquad y_2=te^{3t}.
+\]
+
+Suppose
+\[
+y_g=v_1(t)y_1+v_2(t)y_2.
+\]
+\[
+\begin{pmatrix}
+e^{3t} & te^{3t}\\
+3e^{3t} & (1+3t)e^{3t}
+\end{pmatrix}
+\begin{pmatrix}
+v_1'\\ v_2'
+\end{pmatrix}
+=
+\begin{pmatrix}
+0\\ t^{-3}e^{3t}
+\end{pmatrix}.
+\]
+
+\begin{align*}
+v_1
+&=\int
+\frac{
+\begin{vmatrix}
+0 & te^{3t}\\
+t^{-3}e^{3t} & (1+3t)e^{3t}
+\end{vmatrix}
+}{W[y_1,y_2]}\,dt\\
+&=\int\frac{-t^{-2}e^{6t}}{e^{6t}}\,dt\\
+&=\int-t^{-2}\,dt\\
+&=t^{-1}.
+\end{align*}
+
+\begin{align*}
+v_2
+&=\int
+\frac{
+\begin{vmatrix}
+e^{3t} & 0\\
+3e^{3t} & t^{-3}e^{3t}
+\end{vmatrix}
+}{W[y_1,y_2]}\,dt\\
+&=\int\frac{t^{-3}e^{6t}}{e^{6t}}\,dt\\
+&=\int t^{-3}\,dt\\
+&=-\frac{1}{2}t^{-2}.
+\end{align*}
+
+\[
+y_g=\frac{1}{t}e^{3t}-\frac{1}{2t}e^{3t}
+=\frac{1}{2t}e^{3t}.
+\]
+
+\end{document}
