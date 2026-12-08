@@ -1,0 +1,317 @@
+\documentclass[11pt,a4paper]{article}
+
+\setlength{\hoffset}{1in}
+\setlength{\oddsidemargin}{-1in}
+\setlength{\voffset}{0.9in}
+\setlength{\topmargin}{-1.6in}
+\setlength{\textwidth}{15.92cm}
+\setlength{\textheight}{25cm}
+\linespread{1.4}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{makeidx}
+
+
+\allowdisplaybreaks
+\begin{document}
+\begin{center}
+SHENZHEN UNIVERSITY \\
+INSTITUTE FOR ADVANCED STUDY \\
+ Differential Equations, Autumn 2026 \\
+Assignment 5, due on Monday, December 14, 2026
+\end{center}
+
+
+
+\noindent {\bf Problem 1.} Find a general solution to the given Cauchy-Euler equation for $t>0$.
+$$
+t^2 y''(t) + 7t y'(t) - 7 y(t) =0.
+$$
+
+
+
+\noindent\textbf{Solution.}
+Suppose \(y(t)=t^r\).
+\begin{gather*}
+t^2r(r-1)t^{r-2}+7t\cdot rt^{r-1}-7t^r=0\\
+r^2-r+7r-7=0\\
+r^2+6r-7=0\\
+(r+7)(r-1)=0\\
+r_1=-7,\quad r_2=1
+\end{gather*}
+The general solution is:
+\[
+y(t)=C_1t+C_2t^{-7},\quad C_1,C_2\in\mathbb R
+\]
+
+\noindent {\bf Problem 2.} (Problem 40, Exercises 4.7)
+The {\bf Bessel equation} of order one-half
+\begin{equation*}
+t^2 y'' + t y' + \left(t^2 - \dfrac{1}{4}\right) y = 0, \quad t > 0
+\end{equation*}
+has two linearly independent solutions,
+\begin{equation*}
+y_1(t) = t^{-1/2} \cos t, \quad  y_2(t) = t^{-1/2} \sin t.
+\end{equation*}
+Find a general solution to the nonhomogeneous
+equation
+\begin{equation*}
+t^2 y'' + t y' + \left(t^2 - \dfrac{1}{4}\right) y =  t^{5/2}, \quad t > 0.
+\end{equation*}
+
+ 
+
+
+
+
+\noindent\textbf{Solution.}
+Suppose \(y_p=v_1(t)y_1+v_2(t)y_2\)
+
+while \(v_1'(t)y_1+v_2'(t)y_2=0\)
+\[
+\begin{pmatrix}y_1&y_2\\y_1'&y_2'\end{pmatrix}
+\begin{pmatrix}v_1'\\v_2'\end{pmatrix}
+=\begin{pmatrix}0\\t^{5/2}\end{pmatrix}
+\]
+\[
+\begin{pmatrix}
+t^{-1/2}\cos t&t^{-1/2}\sin t\\
+-\frac12t^{-3/2}\cos t-t^{-1/2}\sin t&
+-\frac12t^{-3/2}\sin t+t^{-1/2}\cos t
+\end{pmatrix}
+\begin{pmatrix}v_1'\\v_2'\end{pmatrix}
+=\begin{pmatrix}0\\t^{5/2}\end{pmatrix}
+\]
+\begin{align*}
+v_1'&=\frac{\begin{vmatrix}0&t^{-1/2}\sin t\\t^{5/2}&-\frac12t^{-3/2}\sin t+t^{-1/2}\cos t\end{vmatrix}}{W[y_1\,y_2]}\\
+&=\frac{-t^2\sin t}{t^{-1}}\\
+&=-t^3\sin t\\
+v_1&=\int v_1'\,dt\\
+&=\int -t^3\sin t\,dt\\
+&=(t^3-6t)\cos t-(3t^2-6)\sin t\\
+v_2'&=\frac{\begin{vmatrix}t^{-1/2}\cos t&0\\-\frac12t^{-3/2}\cos t-t^{-1/2}\sin t&t^{5/2}\end{vmatrix}}{W[y_1\,y_2]}\\
+&=t^3\cos t\\
+v_2&=\int v_2'\,dt=(t^3-6t)\sin t+(3t^2-6)\cos t
+\end{align*}
+\[
+y_g=y_h+y_p=c_1y_1+c_2y_2+v_1y_1+v_2y_2,\quad c_1,c_2\in\mathbb R
+\]
+
+\noindent {\bf Problem 3.} (Problem 20, Exercises 5.2) Solve the given initial value problem
+\begin{equation*}
+\begin{cases}
+\dfrac{dx}{dt}=2x+y-e^{2t};\quad x(0)=1\\
+\dfrac{dy}{dt}=x+2y;\quad y(0)=-1.
+\end{cases}
+\end{equation*}
+
+
+
+\noindent\textbf{Solution.}
+\[
+x'+y'=3(x+y)-e^{2t}
+\]
+Suppose \(u=x+y,\quad u'=x'+y'\)
+\begin{gather*}
+u'=3u-e^{2t},\quad u(0)=1+(-1)=0\\
+(e^{-3t}u)'=-e^{-t}\\
+e^{-3t}u=e^{-t}-1\\
+u=e^{2t}-e^{3t}\\
+x'=x+x+y-e^{2t}=x-e^{3t}\\
+(e^{-t}x)'=-e^{2t}\\
+e^{-t}x=-\frac{e^{2t}-1}{2}\\
+x(t)=\frac{3e^t-e^{3t}}{2}\\
+y(t)=u-x=e^{2t}-\frac{3e^t+e^{3t}}{2}
+\end{gather*}
+
+\noindent {\bf Problem 4.} (Problem 28, Exercises 5.2) Use the elimination method to find a general solution
+for the following system of first order ODEs:
+\begin{equation*}
+\begin{cases}
+x'=x+2y+z,\\
+y'=6x-y,\\
+z'=-x-2y-z.\\
+\end{cases}
+\end{equation*}
+
+
+
+
+\noindent\textbf{Solution.}
+\begin{gather*}
+x'+z'=0\\
+x+z=C,\quad C\in\mathbb R\\
+x=C-z\\
+x'=C+2y\\
+x''=2y'=2(6x-y)=12x-2y=12x-x'+C\\
+x''+x'-12x=C
+\end{gather*}
+Suppose \(x=e^{rt}\)
+\begin{gather*}
+r^2+r-12=0\\
+(r+4)(r-3)=0\\
+r_1=-4,\quad r_2=3\\
+x_h=c_1e^{-4t}+c_2e^{3t},\quad c_1,c_2\in\mathbb R
+\end{gather*}
+Suppose \(x_p=A\)
+\begin{gather*}
+-12A=C,\quad A=-\frac C{12}\\
+x_p=-\frac C{12}\\
+x_g=x_h+x_p=c_1e^{-4t}+c_2e^{3t}-\frac C{12}
+\end{gather*}
+\begin{align*}
+y&=\frac{x'-C}{2}\\
+&=c_3e^{-4t}+c_4e^{3t}-\frac C{24}\\
+z&=C-x=c_5e^{-4t}+c_6e^{3t}+\frac{13}{12}C
+\end{align*}
+
+\noindent {\bf Problem 5.} (Problem 13 of Exercise 6.2 and Problems 5 and 6 of Exercises 6.3) Find
+the general solution to the following equations
+
+1) $y^{(4)} + 4y'' + 4y = 0$;
+
+\noindent\textbf{Solution.}
+Suppose \(y=e^{rx}\)
+\begin{gather*}
+r^4+4r^2+4=0\\
+(r^2+2)^2=0\\
+r_1=r_2=\sqrt2\,i,\quad r_3=r_4=-\sqrt2\,i\\
+y(x)=(C_1+C_2x)\cos(\sqrt2 x)+(C_3+C_4x)\sin(\sqrt2 x)\\
+C_1,C_2,C_3,C_4\in\mathbb R
+\end{gather*}
+
+
+
+2) $y''' - 2y'' - 5y' + 6y = e^x + x^2$;
+
+\noindent\textbf{Solution.}
+Suppose \(y=e^{rx}\)
+\begin{gather*}
+r^3-2r^2-5r+6=0\\
+(r-1)(r-3)(r+2)=0\\
+r_1=1,\quad r_2=3,\quad r_3=-2\\
+y_h=c_1e^x+c_2e^{3x}+c_3e^{-2x},\quad c_1,c_2,c_3\in\mathbb R
+\end{gather*}
+Suppose \(y_p=Axe^x+Bx^2+Cx+D\)
+\begin{gather*}
+Ae^x[(x+3)-2(x+2)-5(x+1)+6x]=e^x\\
+-6A=1\\
+A=-\frac16\\
+6Bx^2+(6C-10B)x+(6D-5C-4B)=x^2\\
+B=\frac16\\
+C=\frac5{18}\\
+D=\frac{37}{108}\\
+y_p=-\frac16xe^x+\frac16x^2+\frac5{18}x+\frac{37}{108}
+\end{gather*}
+\begin{align*}
+y_g&=y_h+y_p\\
+&=c_1e^x+c_2e^{3x}+c_3e^{-2x}-\frac16xe^x+\frac16x^2+\frac5{18}x+\frac{37}{108}
+\end{align*}
+
+
+
+3) $y''' + y'' - 5y' + 3y = e^{-x} + \sin x$.
+
+\noindent\textbf{Solution.}
+Suppose \(y=e^{rx}\)
+\begin{gather*}
+r^3+r^2-5r+3=0\\
+(r-1)^2(r+3)=0\\
+r_1=r_2=1,\quad r_3=-3\\
+y_h=(c_1+c_2x)e^x+c_3e^{-3x}
+\end{gather*}
+Suppose \(y_p=Ae^{-x}+B\sin x+C\cos x\)
+\begin{gather*}
+(-A+A+5A+3A)e^{-x}=e^{-x}\\
+A=-\frac18\\
+(2B+6C)\sin x+(2C-6B)\cos x=\sin x\\
+B=\frac1{20},\quad C=\frac3{20}\\
+y_p=\frac18e^{-x}+\frac1{20}\sin x+\frac3{20}\cos x
+\end{gather*}
+\begin{align*}
+y_g&=y_h+y_p\\
+&=(c_1+c_2x)e^x+c_3e^{-3x}+\frac18e^{-x}+\frac1{20}\sin x+\frac3{20}\cos x
+\end{align*}
+
+
+
+\noindent {\bf Problem 6.} (Problems 5 and 7 of Exercises 6.4) Use the method of variation of parameters
+to determine the general solutions to the following two equations
+
+1) $y''' + y' = \tan x$,\quad $1 < x < \pi/2$;
+
+\noindent\textbf{Solution.}
+Suppose \(y=e^{rx}\)
+\begin{gather*}
+r^3+r=0\\
+r(r^2+1)=0\\
+r_1=0,\quad r_2=i,\quad r_3=-i\\
+y_h=c_1+c_2\cos x+c_3\sin x
+\end{gather*}
+Suppose \(y_p=v_1(x)+v_2(x)\cos x+v_3(x)\sin x\)
+\begin{gather*}
+v_1'+v_2'\cos x+v_3'\sin x=0\\
+-v_2'\sin x+v_3'\cos x=0\\
+-v_2'\cos x-v_3'\sin x=\tan x\\
+\begin{pmatrix}1&\cos x&\sin x\\0&-\sin x&\cos x\\0&-\cos x&-\sin x\end{pmatrix}
+\begin{pmatrix}v_1'\\v_2'\\v_3'\end{pmatrix}
+=\begin{pmatrix}0\\0\\\tan x\end{pmatrix}
+\end{gather*}
+\begin{align*}
+v_1'&=\frac{\begin{vmatrix}0&\cos x&\sin x\\0&-\sin x&\cos x\\\tan x&-\cos x&-\sin x\end{vmatrix}}{W}=\tan x\\
+v_2'&=\frac{\begin{vmatrix}1&0&\sin x\\0&0&\cos x\\0&\tan x&-\sin x\end{vmatrix}}{W}=-\sin x\\
+v_3'&=\frac{\begin{vmatrix}1&\cos x&0\\0&-\sin x&0\\0&-\cos x&\tan x\end{vmatrix}}{W}=\cos x-\sec x\\
+v_1&=\int v_1'\,dx=-\ln(\cos x)\\
+v_2&=\int v_2'\,dx=\cos x\\
+v_3&=\int v_3'\,dx=\sin x-\ln(\sec x+\tan x)
+\end{align*}
+\[
+y_g=c_1+c_2\cos x+c_3\sin x-\ln(\cos x)-\sin x\ln(\sec x+\tan x)
+\]
+
+
+
+2) $x^3 y''' - 3x^2 y'' + 6xy' - 6y = x^{-1} $,\quad $x > 0$.
+
+\noindent\textbf{Solution.}
+Suppose \(y=x^t\)
+\begin{gather*}
+t(t-1)(t-2)-3t(t-1)+6t-6=0\\
+t(t^2-3t+2)-3t^2+3t+6t-6=0\\
+t^3-3t^2+2t-3t^2+3t+6t-6=0\\
+t^3-6t^2+11t-6=0\\
+(t-1)(t-3)(t-2)=0\\
+t_1=1,\quad t_2=3,\quad t_3=2\\
+y_h=c_1x+c_2x^2+c_3x^3
+\end{gather*}
+Suppose \(y_p=v_1x+v_2x^2+v_3x^3\)
+\begin{gather*}
+v_1'x+v_2'x^2+v_3'x^3=0\\
+v_1'+2v_2'x+3v_3'x^2=0\\
+2v_2'+6v_3'x=0\\
+\begin{pmatrix}x&x^2&x^3\\1&2x&3x^2\\0&2&6x\end{pmatrix}
+\begin{pmatrix}v_1'\\v_2'\\v_3'\end{pmatrix}
+=\begin{pmatrix}0\\0\\x^{-4}\end{pmatrix}
+\end{gather*}
+\begin{align*}
+v_1'&=\frac{\begin{vmatrix}0&x^2&x^3\\0&2x&3x^2\\x^{-4}&2&6x\end{vmatrix}}{W}=\frac1{2x^3}\\
+v_2'&=\frac{\begin{vmatrix}x&0&x^3\\1&0&3x^2\\0&x^{-4}&6x\end{vmatrix}}{W}=-\frac1{x^4}\\
+v_3'&=\frac{\begin{vmatrix}x&x^2&0\\1&2x&0\\0&2&x^{-4}\end{vmatrix}}{W}=\frac1{2x^5}
+\end{align*}
+\[
+v_1=\int v_1'\,dx=-\frac1{4x^2}\qquad
+v_2=\int v_2'\,dx=\frac1{3x^3}\qquad
+v_3=\int v_3'\,dx=-\frac1{8x^4}
+\]
+\begin{gather*}
+y_p=-\frac1{24x}\\
+y_g=c_1x+c_2x^2+c_3x^3-\frac1{24x}
+\end{gather*}
+
+
+
+
+\end{document}
