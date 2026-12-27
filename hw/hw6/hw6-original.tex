@@ -1,0 +1,184 @@
+\documentclass[11pt,a4paper]{article}
+
+\setlength{\hoffset}{1in}
+\setlength{\oddsidemargin}{-1in}
+\setlength{\voffset}{0.9in}
+\setlength{\topmargin}{-1.6in}
+\setlength{\textwidth}{15.92cm}
+\setlength{\textheight}{25cm}
+\linespread{1.4}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{makeidx}
+
+%\usepackage{lineno,hyperref}
+%\modulolinenumbers[5]
+
+
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{mathrsfs}
+\usepackage{amstext}
+\usepackage{amsopn}
+\usepackage{graphicx}
+%\usepackage{subfig}
+\usepackage{color}
+%\usepackage{rotating}
+\usepackage{multirow}
+%\setlength\paperheight{30cm}
+%\linespread{1.6}
+%\usepackage{geometry}
+%\geometry{left=-5.0cm,right=.0cm,top=2.5cm,bottom=0.5cm}
+
+
+\def\N{\mathbb N}
+\def\Z{\mathbb Z}	
+\def\Q{\mathbb Q}
+\def\R{\mathbb R}
+\def\C{\mathbb C}
+\def\S{\mathcal S}
+\def\P{\mathbb P}
+\def\D{\mathbb D}
+%\def\noqed{\renewcommand{\qedsymbol}{}}
+%\newcommand{\abs}[1]{\left|{#1}\right|}
+%\newcommand{\norm}[1]{\left\|{#1}\right\|}
+
+
+%\theoremstyle{definition}
+%	\newtheorem{definition}{Definition}[section]
+%	%\newtheorem{ntn}[dfn][definition]{Notation}
+%	\newtheorem{remark}[definition]{Remark}
+%	\newtheorem*{eg}{Example}
+%	\newtheorem*{ex}{Exercise}
+%    \newtheorem*{conjecture}{Conjecture}
+%%\theoremstyle{plain}
+%	\newtheorem{lemma}[definition]{Lemma}
+%	\newtheorem{proposition}[definition]{Proposition}
+%	\newtheorem{theorem}[definition]{Theorem}
+%	\newtheorem{lemma}[definition]{Lemma}
+%	\newtheorem{cor}[dfn]{Corollary}
+
+
+\theoremstyle{definition}
+	\newtheorem{definition}{Definition}%[section]
+	%\newtheorem{ntn}[dfn][definition]{Notation}
+	\newtheorem{remark}{Remark}
+	\newtheorem*{example}{Example}
+	\newtheorem*{ex}{Exercise}
+    \newtheorem*{conjecture}{Conjecture}
+%\theoremstyle{plain}
+	\newtheorem{lemma}{Lemma}
+	\newtheorem{proposition}{Proposition}
+	\newtheorem{theorem}{Theorem}
+
+
+\begin{document}
+\begin{center}
+SHENZHEN UNIVERSITY \\
+INSTITUTE FOR ADVANCED STUDY \\
+Differential Equations, Autumn 2026 \\
+Assignment 6, due on Monday, December 28, 2026 %, due  on Thursday, March 2, 2017
+\end{center}
+
+\noindent {\bf Problem 1.} (Problem 7, 9, 11, Exercises 7.2) Use the definition of Laplace transform of a
+function on $[0,+\infty)$ to determine the Laplace transform of the given functions.\\
+$1. \, e^{2t}\cos3t\\
+2. \,  f(t)=
+\begin{cases}
+0,\quad0<t<2,\\
+t,\quad2<t
+\end{cases}\\
+3. \,  f(t)=
+\begin{cases}
+\sin t,\quad0<t<\pi,\\
+0,\quad \pi<t
+\end{cases}$
+
+\noindent {\bf Problem 2.}(Problem 15, 20, Exercises 7.2) Use the Laplace transform table and the linearity
+of the Laplace transform to determine the following transforms.\\
+$1. \,  \mathscr{L}\{t^3-te^t+e^{4t}\cos t\}\\
+2. \,  \mathscr{L}\{e^{-2t}\cos\sqrt3t-t^2e^{-2t}\}$
+
+\noindent {\bf Problem 3.} (Problem 29, Exercises 7.2) Which of the following functions are of exponential
+order?\\
+$1. \, t^3\sin t\\
+2. \,  100e^{49t}\\
+3. \,  e^{t^3}\\
+4. \,  t\ln t \\
+5. \, \cosh(t^2)\\
+6. \, \dfrac{1}{t^2+1}\\
+7. \, \sin(t^2)+t^4e^{6t}\\
+8. \, 3-e^{t^2}+\cos4t\\
+9. \, \exp{t^2/(t+1)}\\
+10. \, \sin(e^{t^2}+e^{\sin t})$
+
+\noindent {\bf Problem 4.} (Problem 11, 13, 20, Exercises 7.3) Determine the Laplace transform of the given
+functions using Table 7.1 (page 359 in the textbook) and the properties of the transform given
+in Table 7.2 (page 365 in the textbook).\\
+$1. \,  \cosh bt\\
+2. \,  \sin^2t\\
+3. \,  t\sin2t\sin5t$
+
+
+\noindent {\bf Problem 5.} (Problem 2, 7, Exercises 7.4) Determine the inverse Laplace transform of the given
+functions.\\
+$1. \, \dfrac{2}{s^2+4},\\
+2. \, \dfrac{2s+16}{s^2+4s+13}.$
+
+\noindent {\bf Problem 6.} (Problem 21, Exercises 7.4) Let
+$$F(s)=\frac{6s^2-13s+2}{s(s-1)(s-6)},$$
+determine $\mathscr{L}^{-1}\{F\}$.
+
+\noindent {\bf Problem 7.} (Problem 9, 10, 14, Exercises 7.5) Solve the given initial value problem using the
+method of Laplace transforms.\\
+$1. \, z''+5z'-6z=21e^{t-1};z(1)=-1,z'(1)=9.\\
+2. \, y''-4y=4t-8e^{-2t};y(0)=0,y'(0)=5.\\
+3. \, y''+y=t;y(\pi)=0;y'(\pi)=0$
+
+\noindent {\bf Problem 8.} (Problem 24, Exercises 7.5) Solve for $Y(s)$, the Laplace transform of the solution
+$y(t)$ to the following initial value problem.
+$$y''-y=g(t); \quad y(0)=1,y'(0)=2,$$
+where
+$$g(t)=\begin{cases}
+1, \quad t<3,\\
+t, \quad t>3.
+\end{cases}$$
+\\
+\noindent {\bf Problem 9.} (Problem 27, 28, Exercises 7.5) Solve the given third-order initial value problem
+for $y(t)$ using the method of Laplace transforms.\\
+1.   $y'''+3y''+3y'+y=0; \quad y(0)=-4,y'(0)=4,y''(0)=-2$.\\
+2. $y'''+y''+3y'-5y=16e^{-t}; \quad y(0)=0,y'(0)=2,y''(0)=-4$.\\
+
+\noindent{\bf Problem 10.}
+Solve the initial value problem
+%\begin{itemize}
+%  \item [(a)]
+%  \item [(b)]
+%\end{itemize}
+\begin{eqnarray*}
+ {\bf x}'(t) = \left[
+ \begin{array}{ccc}
+ 1 & 2 & -1\\
+ 1 & 0 & 1\\
+ 4 & -4 & 5\\
+ \end{array} \right] {\bf x}(t),
+ \quad {\bf x}(0) = \left[
+ \begin{array}{ccc}
+ -1\\
+ 0\\
+ 0\\
+ \end{array} \right].
+\end{eqnarray*}
+%(Problem 35, Exercises 7.5) Find solutions to the following initial value problem.
+%$$y''+3ty'-6y=1;\quad y(0)=0,y'(0)=0$$
+
+
+
+
+
+\end{document}
